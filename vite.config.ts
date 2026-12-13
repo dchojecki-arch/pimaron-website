@@ -4,13 +4,14 @@ import { fileURLToPath, URL } from 'node:url';
 
 import { resolveSeoEnv } from './src/lib/seoHead';
 import { seoStaticPages } from './scripts/seoStaticPages';
+import { embeddedAssets } from './scripts/embeddedAssets';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const seoEnv = resolveSeoEnv(env.VITE_SITE_URL, env.VITE_ALLOW_INDEXING);
 
   return {
-    plugins: [react(), seoStaticPages(seoEnv)],
+    plugins: [react(), embeddedAssets(), seoStaticPages(seoEnv)],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
