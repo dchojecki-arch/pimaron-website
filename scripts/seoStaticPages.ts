@@ -63,24 +63,33 @@ export function seoStaticPages(env: SeoEnv): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      const template = readFileSync(join(outDir, 'index.html'), 'utf8');
-      const known = new Set(routes.map((r) => r.id));
-
-      for (const pageId of STATIC_PAGES) {
-        if (!known.has(pageId)) continue;
-        for (const lang of supportedLanguages) {
-          const path = pathFor(pageId, lang);
-          if (!path) continue;
-          const file = join(outDir, path, 'index.html');
-          mkdirSync(dirname(file), { recursive: true });
-          writeFileSync(file, pageHtml(template, pageId, lang, env));
-        }
-      }
-
-      writeFileSync(join(outDir, 'robots.txt'), robotsTxt(env));
-      if (env.indexing) {
-        writeFileSync(join(outDir, 'sitemap.xml'), sitemapXml(env));
+      try {
+        writeStaticPages(outDir, env);
+      } catch (error) {
+        // Never fail the whole build because of the SEO extras: the SPA still works without them.
+        console.warn('[pimaron-seo-static-pages] skipped:', error);
       }
     },
   };
+}
+
+function writeStaticPages(outDir: string, env: SeoEnv) {
+  const template = readFileSync(join(outDir, 'index.html'), 'utf8');
+  const known = new Set(routes.map((r) => r.id));
+
+  for (const pageId of STATIC_PAGES) {
+    if (!known.has(pageId)) continue;
+    for (const lang of supportedLanguages) {
+      const path = pathFor(pageId, lang);
+      if (!path) continue;
+      const file = join(outDir, path, 'index.html');
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, pageHtml(template, pageId, lang, env));
+    }
+  }
+
+  writeFileSync(join(outDir, 'robots.txt'), robotsTxt(env));
+  if (env.indexing) {
+    writeFileSync(join(outDir, 'sitemap.xml'), sitemapXml(env));
+  }
 }
