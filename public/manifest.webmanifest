@@ -1,0 +1,17 @@
+{
+  "name": "PIMARON",
+  "short_name": "PIMARON",
+  "description": "Kontrola jakości, wsparcie produkcyjne i outsourcing procesów dla wymagających projektów przemysłowych.",
+  "start_url": "/pl",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0B0D0E",
+  "icons": [
+    {
+      "src": "/brand/pimaron-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

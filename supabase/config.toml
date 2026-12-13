@@ -1,0 +1,2 @@
+[functions.submit-notifications]
+verify_jwt = true

@@ -1,0 +1,5 @@
+<!-- TODO: Upload the final PIMARON symbol to /public/brand/ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="pimaron-sym-title">
+  <title id="pimaron-sym-title">PIMARON</title>
+  <text x="4" y="30" fill="#0B0D0E" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">P</text>
+</svg>

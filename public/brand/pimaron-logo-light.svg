@@ -1,0 +1,5 @@
+<!-- TODO: Upload the final PIMARON logo to /public/brand/ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" role="img" aria-labelledby="pimaron-title">
+  <title id="pimaron-title">PIMARON</title>
+  <text x="0" y="30" fill="#F7F5F0" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="3">PIMARON</text>
+</svg>
