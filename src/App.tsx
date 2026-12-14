@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, type ReactNode } from 'react';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { I18nextProvider } from 'react-i18next';
-import { BrowserRouter } from 'react-router-dom';
 
 import i18n, { switchLanguage } from '@/i18n';
 import { getLanguageFromPath, routes } from '@/config/routes';
@@ -37,15 +36,27 @@ function RouteEffects() {
   return null;
 }
 
-export default function App() {
+interface AppShellProps {
+  /** Wraps the routes in a router: BrowserRouter in the browser, StaticRouter when prerendering. */
+  router: (children: ReactNode) => ReactNode;
+  helmetContext?: object;
+}
+
+export function AppShell({ router, helmetContext }: AppShellProps) {
   return (
     <I18nextProvider i18n={i18n}>
-      <HelmetProvider>
-        <BrowserRouter>
-          <RouteEffects />
-          <AppRoutes />
-        </BrowserRouter>
+      <HelmetProvider context={helmetContext}>
+        {router(
+          <>
+            <RouteEffects />
+            <AppRoutes />
+          </>,
+        )}
       </HelmetProvider>
     </I18nextProvider>
   );
+}
+
+export default function App() {
+  return <AppShell router={(children) => <BrowserRouter>{children}</BrowserRouter>} />;
 }

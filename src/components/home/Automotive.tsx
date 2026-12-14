@@ -7,7 +7,7 @@ import Container from '@/components/common/Container';
 import { useCurrentLanguage } from '@/hooks/useCurrentLanguage';
 import { getPathForPage } from '@/config/routes';
 import { useReveal } from '@/hooks/useReveal';
-import { images } from '@/config/images';
+import { images, srcSetFor } from '@/config/images';
 
 const MARKERS = ['OEM', 'Tier 1'];
 
@@ -72,6 +72,8 @@ export default function Automotive() {
             >
               <img
                 src={images.automotive}
+                srcSet={srcSetFor(images.automotive)}
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 alt={t('automotive.imageAlt')}
                 width={1600}
                 height={1000}

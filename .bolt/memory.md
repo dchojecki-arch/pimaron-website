@@ -41,6 +41,9 @@
 - Copy fixes from Phase 01 remain: Services PL closing text, DE „Qualitätsvertretung vor Ort”, Industries „sortowania i zabezpieczania partii”.
 - Build passes; no new dependencies added.
 
+- Performance/SEO pass (14.12.2026): pages are prerendered at build time (src/entry-server.tsx + scripts/seoStaticPages.ts) and hydrated in src/main.tsx. Keep render output identical between server and browser: no window/localStorage reads during render (only in effects). Local photos have resized copies (`-480.webp` etc.) wired through `srcSetFor` in src/config/images.ts; add copies (and .b64 in embedded-assets) for new local photos. Animate only transform/opacity (no left/top/width) to keep CLS at 0.
+- Indexing stays off until the final domain is set (after New Year): then set VITE_SITE_URL and VITE_ALLOW_INDEXING=true on production only.
+
 ## Open questions & assumptions
 
 - Client must confirm DE/EN hero translations and the 9-item Automotive capability list.

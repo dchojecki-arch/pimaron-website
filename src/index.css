@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Metric-matched fallbacks: while Inter / Manrope are still downloading, text is drawn in Arial
+ * scaled to the same width and line height, so swapping to the web font does not shift the layout.
+ * Values measured from the bundled font files (latin subset) against Arial / Arial Bold.
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 107.41%;
+  ascent-override: 90.19%;
+  descent-override: 22.46%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 101.34%;
+  ascent-override: 105.19%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 101.34%;
+  ascent-override: 105.19%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
     --header-height: 76px;
@@ -683,9 +717,11 @@ main section.bg-sand::after {
   transform: skewX(-12deg);
   animation: heroSweep 9s cubic-bezier(0.45, 0, 0.2, 1) 1.4s infinite;
 }
+/* Moves with transform, not `left`: animating `left` counted as a layout shift on every frame (CLS). */
 @keyframes heroSweep {
-  0% { left: -30%; }
-  45%, 100% { left: 130%; }
+  0% { transform: translateX(0) skewX(-12deg); }
+  /* 160% of the container = 571.4% of the streak's own 28% width */
+  45%, 100% { transform: translateX(571.4%) skewX(-12deg); }
 }
 
 /* Scroll cue under the hero */

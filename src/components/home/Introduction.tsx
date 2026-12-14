@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import Container from '@/components/common/Container';
 import { useReveal } from '@/hooks/useReveal';
-import { images } from '@/config/images';
+import { images, srcSetFor } from '@/config/images';
 
 export default function Introduction() {
   const { t } = useTranslation('home');
@@ -49,6 +49,8 @@ export default function Introduction() {
             <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-lg bg-sand-200">
               <img
                 src={images.qualityPersonnel}
+                srcSet={srcSetFor(images.qualityPersonnel)}
+                sizes="(max-width: 1023px) 100vw, 40vw"
                 alt={t('intro.imageAlt')}
                 width={1600}
                 height={2000}

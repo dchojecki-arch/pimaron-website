@@ -12,6 +12,25 @@
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <link rel="preconnect" href="https://images.pexels.com" />
+
+    <script>
+      // Runs before the first paint: enables the entrance animations without a flash of the
+      // prerendered content, and sends "/" straight to the visitor's language (as RootRedirect
+      // does in the app) without waiting for the JavaScript bundle.
+      (function () {
+        document.documentElement.classList.add('js-ready');
+        if (location.pathname !== '/') return;
+        var lang = null;
+        try {
+          lang = localStorage.getItem('pimaron_lang');
+        } catch (e) {}
+        if (['pl', 'en', 'de'].indexOf(lang) < 0) {
+          var nav = (navigator.language || '').toLowerCase();
+          lang = nav.indexOf('pl') === 0 ? 'pl' : nav.indexOf('de') === 0 ? 'de' : 'en';
+        }
+        location.replace('/' + lang + location.search + location.hash);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -31,3 +31,26 @@ export const images = {
   qualityTech: 'https://images.pexels.com/photos/36003970/pexels-photo-36003970.jpeg?auto=compress&cs=tinysrgb&w=1200',
   qualityOemSection: 'https://images.pexels.com/photos/34718930/pexels-photo-34718930.jpeg?auto=compress&cs=tinysrgb&w=1200',
 } as const;
+
+/**
+ * Smaller copies of the local photos (same name + "-<width>.webp" in /public/images),
+ * so phones download a file sized for their screen instead of the full-size original.
+ */
+const localVariants: Record<string, { widths: number[]; original: number }> = {
+  '/images/hero.webp': { widths: [640, 1024, 1440], original: 2000 },
+  '/images/pillar-outsourcing.webp': { widths: [480, 800], original: 1400 },
+  '/images/pillar-quality.webp': { widths: [480, 800], original: 1400 },
+  '/images/pillar-resident.webp': { widths: [480, 800], original: 1400 },
+  '/images/production-support.webp': { widths: [480, 800, 1200], original: 1536 },
+  '/images/rework.webp': { widths: [480, 800, 1200], original: 1600 },
+  '/images/sorting.webp': { widths: [480, 800, 1200], original: 1600 },
+  '/images/quality-intro.webp': { widths: [480, 800], original: 1124 },
+};
+
+/** srcSet for a local photo, or undefined for images without smaller copies (e.g. external). */
+export function srcSetFor(src: string): string | undefined {
+  const entry = localVariants[src];
+  if (!entry) return undefined;
+  const base = src.replace(/\.webp$/, '');
+  return [...entry.widths.map((w) => `${base}-${w}.webp ${w}w`), `${src} ${entry.original}w`].join(', ');
+}

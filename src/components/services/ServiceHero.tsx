@@ -1,3 +1,4 @@
+import { srcSetFor } from '@/config/images';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 
@@ -35,12 +36,15 @@ export default function ServiceHero({
       <div className="absolute inset-0">
         <img
           src={image}
+          srcSet={srcSetFor(image)}
+          sizes="100vw"
           alt=""
           width={1600}
           height={1067}
           className="w-full h-full object-cover"
           style={{ objectPosition: 'center 40%' }}
           loading="eager"
+          fetchPriority="high"
         />
         {/* Desktop: strong left, fading right to reveal image */}
         <div

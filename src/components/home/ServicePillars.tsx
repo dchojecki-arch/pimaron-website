@@ -8,7 +8,7 @@ import { getPathForPage } from '@/config/routes';
 import type { LanguageCode, PageId } from '@/types/routes';
 import { useReveal } from '@/hooks/useReveal';
 import { useSpotlight } from '@/hooks/useSpotlight';
-import { images } from '@/config/images';
+import { images, srcSetFor } from '@/config/images';
 
 interface PillarConfig {
   id: 'pillar01' | 'pillar02' | 'pillar03';
@@ -67,6 +67,8 @@ function PillarCard({ pillar, lang, stagger }: { pillar: PillarConfig; lang: Lan
       <div className="relative aspect-[16/10] overflow-hidden">
         <img
           src={pillar.image}
+          srcSet={srcSetFor(pillar.image)}
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
           alt=""
           width={1200}
           height={750}

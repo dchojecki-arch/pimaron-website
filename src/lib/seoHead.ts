@@ -22,8 +22,10 @@ export interface HeadData {
   jsonLd: object[];
 }
 
-export const OG_IMAGE =
-  'https://images.pexels.com/photos/35383622/pexels-photo-35383622.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop';
+/** Branded 1200×630 share image per language (public/images/og-<lang>.jpg). */
+export function ogImageFor(lang: LanguageCode, siteUrl: string): string {
+  return `${siteUrl}/images/og-${lang}.jpg`;
+}
 
 const X_DEFAULT_LANG: LanguageCode = 'en';
 const SERVICE_PAGES: PageId[] = [
@@ -53,6 +55,8 @@ function organization(siteUrl: string) {
     name: company.name,
     legalName: company.legalName,
     url: siteUrl,
+    logo: `${siteUrl}/brand/pimaron.png`,
+    image: ogImageFor('pl', siteUrl),
     email: company.email,
     areaServed: ['PL', 'DE', 'AT', 'BE', 'EU'],
     address: {
@@ -148,7 +152,7 @@ export function buildHead(
     robots: indexable ? null : 'noindex, nofollow',
     ogType: meta.type ?? 'website',
     ogLocale: OG_LOCALES[lang],
-    ogImage: OG_IMAGE,
+    ogImage: ogImageFor(lang, env.siteUrl),
     jsonLd: canSign ? buildJsonLd(pageId, lang, env.siteUrl, description) : [],
   };
 }
@@ -170,6 +174,8 @@ export function headToHtml(head: HeadData): string {
     `<meta ${rh} property="og:locale" content="${head.ogLocale}" />`,
     `<meta ${rh} property="og:site_name" content="${company.name}" />`,
     `<meta ${rh} property="og:image" content="${esc(head.ogImage)}" />`,
+    `<meta ${rh} property="og:image:width" content="1200" />`,
+    `<meta ${rh} property="og:image:height" content="630" />`,
     head.canonical ? `<meta ${rh} property="og:url" content="${esc(head.canonical)}" />` : '',
     `<meta ${rh} name="twitter:card" content="summary_large_image" />`,
     ...head.jsonLd.map((s) => `<script ${rh} type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`),
