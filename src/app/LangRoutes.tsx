@@ -60,7 +60,7 @@ const protectedPortalRoutes: PageId[] = ['portalDashboard', 'portalProjects', 'p
 
 function PageFallback() {
   return (
-    <div className="flex items-center justify-center min-h-[40vh]" aria-live="polite">
+    <div className="flex items-center justify-center min-h-[100svh]" aria-live="polite">
       <div className="w-8 h-8 border-2 border-sand-300 border-t-steel rounded-full animate-spin" />
     </div>
   );

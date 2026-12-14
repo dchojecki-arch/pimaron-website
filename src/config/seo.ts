@@ -2,6 +2,12 @@ import type { LanguageCode, PageId } from '@/types/routes';
 
 type Localized = Record<LanguageCode, string>;
 
+/**
+ * Date of the last real content change, used as <lastmod> in sitemap.xml.
+ * Update it when page texts change; Google trusts lastmod only when it is accurate.
+ */
+export const contentLastUpdated = '2026-12-14';
+
 export interface SeoPageMeta {
   name: Localized;
   title: Localized;

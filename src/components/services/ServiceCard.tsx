@@ -1,3 +1,4 @@
+import { srcSetFor } from '@/config/images';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -34,6 +35,8 @@ export default function ServiceCard({ pageId, number, image, alt }: ServiceCardP
       <div className="relative aspect-[16/10] overflow-hidden">
         <img
           src={image}
+          srcSet={srcSetFor(image)}
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
           alt={alt}
           width={1200}
           height={750}

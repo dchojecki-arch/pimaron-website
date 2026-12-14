@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
 import { useCurrentLanguage } from '@/hooks/useCurrentLanguage';
 import { getPathForPage } from '@/config/routes';
-import { images } from '@/config/images';
+import { images, srcSetFor } from '@/config/images';
 import { trackEvent } from '@/lib/analytics';
 import { prefersReducedMotion } from '@/lib/motion';
 
@@ -51,9 +51,11 @@ export default function Hero() {
       <div ref={parallaxRef} className="hero-parallax absolute inset-x-0 top-0 -bottom-[14%] will-change-transform">
         <img
           src={images.hero}
+          srcSet={srcSetFor(images.hero)}
+          sizes="100vw"
           alt=""
-          width={1920}
-          height={1280}
+          width={2000}
+          height={1333}
           className="w-full h-full object-cover hero-image-zoom"
           style={{ objectPosition: 'center 40%' }}
           loading="eager"

@@ -32,6 +32,8 @@ export default function Seo({ pageId, forceNoindex }: SeoProps) {
       <meta property="og:locale" content={head.ogLocale} />
       <meta property="og:site_name" content="PIMARON" />
       <meta property="og:image" content={head.ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       {head.canonical && <meta property="og:url" content={head.canonical} />}
       <meta name="twitter:card" content="summary_large_image" />
 

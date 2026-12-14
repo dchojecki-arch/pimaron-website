@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Section from '@/components/common/Section';
 import Container from '@/components/common/Container';
 import { useReveal } from '@/hooks/useReveal';
-import { images } from '@/config/images';
+import { images, srcSetFor } from '@/config/images';
 
 export default function QualifiedPersonnel() {
   const { t } = useTranslation('quality');
@@ -55,6 +55,7 @@ export default function QualifiedPersonnel() {
               >
                 <img
                   src={images.qualityPersonnel}
+                  srcSet={srcSetFor(images.qualityPersonnel)}
                   alt={t('personnel.imageAlt', { defaultValue: 'Specjalista PIMARON podczas kontroli jakości' })}
                   width={1600}
                   height={1200}

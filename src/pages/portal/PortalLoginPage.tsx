@@ -4,7 +4,7 @@ import { ShieldCheck, FolderClosed, FileBarChart } from 'lucide-react';
 
 import { useCurrentLanguage } from '@/hooks/useCurrentLanguage';
 import { getPathForPage } from '@/config/routes';
-import { images } from '@/config/images';
+import { images, srcSetFor } from '@/config/images';
 import PortalLogo from '@/components/portal/PortalLogo';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import LoginForm from '@/components/portal/LoginForm';
@@ -27,6 +27,8 @@ export default function PortalLoginPage() {
       <div className="hidden lg:flex lg:w-[55%] xl:w-[58%] relative overflow-hidden bg-carbon">
         <img
           src={PORTAL_IMAGE}
+          srcSet={srcSetFor(PORTAL_IMAGE)}
+          sizes="50vw"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
           loading="eager"

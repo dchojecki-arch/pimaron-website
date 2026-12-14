@@ -36,14 +36,15 @@ export default function BrandLogo({
 
   const img = (
     <img
-      src="/brand/pimaron.png"
+      src="/brand/pimaron-400.webp"
+      srcSet="/brand/pimaron-200.webp 200w, /brand/pimaron-400.webp 400w"
+      sizes="184px"
       alt="PIMARON"
-      width={2091}
-      height={604}
+      width={400}
+      height={116}
       decoding="async"
       className={`${sizeMap[size]} h-auto max-w-full select-none ${variantClass[variant]} ${className}`}
       loading={priority ? 'eager' : 'lazy'}
-      {...(priority ? { fetchPriority: 'high' as const } : {})}
     />
   );
 
