@@ -38,3 +38,31 @@
 - index.html – „/” przekierowuje do wersji językowej od razu, przed pobraniem JavaScriptu
 - src/lib/seoHead.ts – logo i obraz w danych strukturalnych, og:image per język z wymiarami
 - src/config/seo.ts – data `contentLastUpdated` trafia do sitemap.xml jako lastmod (aktualizować przy zmianie treści)
+
+# Portal pracownika – etap 1 (grudzień 2026)
+
+## Co się zmieniło
+- „Portal Klienta” w menu i stopce to teraz „Portal pracownika” (`/pl/portal/login`). Logowanie wyłącznie kontem Microsoft 365; formularz z hasłem i strona „Resetowanie hasła” usunięte.
+- Po zalogowaniu strona „Twoje systemy” (`/pl/portal/dashboard`) pokazuje kafelki ECP PIMARON, ECP EXACT i PIMARON HR zależnie od grup pracownika w Microsoft 365.
+- Portal pozostaje wyłączony, dopóki nie są ustawione `VITE_ENTRA_TENANT_ID` i `VITE_ENTRA_CLIENT_ID`. Instrukcja: `docs/portal-konfiguracja.md`.
+
+## Nowe pliki
+- supabase/functions/portal-systems/ – funkcja serwerowa: sprawdza token Microsoft i zwraca systemy dozwolone dla pracownika (index.ts, verifyToken.ts, systems.ts + testy)
+- src/lib/portalAuth.ts – logowanie Microsoft (biblioteka ładowana dopiero w portalu, nie obciąża stron publicznych)
+- src/lib/portalApi.ts, src/lib/portalToken.ts – zapytanie o listę systemów, kontrola ważności sesji (+ testy)
+- src/components/portal/SystemTile.tsx – kafelek systemu
+- docs/portal-konfiguracja.md – ustawienia Microsoft Entra, sekrety i lista odbioru
+- docs/superpowers/plans/2026-12-23-portal-pracownika-etap-1.md – plan wykonania
+- .env.example – lista zmiennych środowiskowych
+
+## Zmienione pliki
+- src/components/portal/LoginForm.tsx, AuthenticatedRoute.tsx, SecurityNotice.tsx; src/pages/portal/PortalLoginPage.tsx, PortalDashboardPage.tsx
+- src/config/site.ts (`portalAuth`, `portalAuthEnabled` zamiast `clientPortalAuthEnabled`), routes.ts, seo.ts; src/types/routes.ts; src/app/LangRoutes.tsx; src/vite-env.d.ts
+- src/i18n/locales/{pl,en,de}/portal.ts i common.ts
+- supabase/config.toml, vite.config.ts
+- package.json – nowe: `@azure/msal-browser`; do testów: `vitest`, `jose`; polecenie `npm test`
+
+## Usunięte pliki
+- src/components/portal/PasswordField.tsx, src/pages/portal/PortalForgotPasswordPage.tsx
+- trasy `/portal/przypomnienie-hasla`, `/portal/projekty`, `/portal/raporty`, `/portal/dokumenty`, `/portal/profil` (wszystkie pokazywały ten sam pusty pulpit)
+

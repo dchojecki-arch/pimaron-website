@@ -25,6 +25,12 @@ export const siteConfig = {
   },
 } as const;
 
-export const clientPortalAuthEnabled = import.meta.env.VITE_CLIENT_PORTAL_AUTH_ENABLED === 'true';
+/** Employee portal: Microsoft 365 (Entra ID) sign-in. Both values are public identifiers, not secrets. */
+export const portalAuth = {
+  tenantId: (import.meta.env.VITE_ENTRA_TENANT_ID ?? '').trim(),
+  clientId: (import.meta.env.VITE_ENTRA_CLIENT_ID ?? '').trim(),
+} as const;
+
+export const portalAuthEnabled = portalAuth.tenantId !== '' && portalAuth.clientId !== '';
 
 export type SiteConfig = typeof siteConfig;

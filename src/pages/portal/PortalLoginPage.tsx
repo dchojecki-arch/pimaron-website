@@ -16,9 +16,9 @@ export default function PortalLoginPage() {
   const lang = useCurrentLanguage();
 
   const trustItems = [
-    { icon: ShieldCheck, label: t('portal:login.trustSecure') },
-    { icon: FolderClosed, label: t('portal:login.trustData') },
-    { icon: FileBarChart, label: t('portal:login.trustReporting') },
+    { icon: ShieldCheck, label: t('login.trustSecure') },
+    { icon: FolderClosed, label: t('login.trustData') },
+    { icon: FileBarChart, label: t('login.trustReporting') },
   ];
 
   return (
@@ -44,10 +44,10 @@ export default function PortalLoginPage() {
 
           <div className="max-w-md">
             <h1 className="font-display text-porcelain font-bold text-display-sm leading-tight mb-4">
-              {t('portal:login.title')}
+              {t('login.title')}
             </h1>
             <p className="text-body-lg text-porcelain/70 leading-relaxed">
-              {t('portal:login.description')}
+              {t('login.description')}
             </p>
 
             <ul className="mt-10 flex flex-col gap-4">
@@ -64,7 +64,7 @@ export default function PortalLoginPage() {
             to={getPathForPage('home', lang)}
             className="text-body-sm text-porcelain/70 hover:text-porcelain transition-colors link-underline self-start"
           >
-            {t('portal:login.backToSite')}
+            {t('login.backToSite')}
           </Link>
         </div>
       </div>
@@ -81,10 +81,10 @@ export default function PortalLoginPage() {
           <div className="w-full max-w-md flex flex-col gap-6">
             <div>
               <h1 className="font-display font-bold text-heading text-ink leading-tight">
-                {t('portal:login.title')}
+                {t('login.title')}
               </h1>
               <p className="mt-2 text-body text-ink-500 leading-relaxed">
-                {t('portal:login.description')}
+                {t('login.description')}
               </p>
             </div>
 

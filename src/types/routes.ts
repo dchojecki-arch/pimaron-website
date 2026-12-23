@@ -22,12 +22,7 @@ export type PageId =
   | 'notFound'
   | 'portalLogin'
   | 'portalRequestAccess'
-  | 'portalForgotPassword'
-  | 'portalDashboard'
-  | 'portalProjects'
-  | 'portalReports'
-  | 'portalDocuments'
-  | 'portalProfile';
+  | 'portalDashboard';
 
 export type RoutePath = `/${string}`;
 
