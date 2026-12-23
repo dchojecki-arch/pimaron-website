@@ -66,3 +66,19 @@
 - src/components/portal/PasswordField.tsx, src/pages/portal/PortalForgotPasswordPage.tsx
 - trasy `/portal/przypomnienie-hasla`, `/portal/projekty`, `/portal/raporty`, `/portal/dokumenty`, `/portal/profil` (wszystkie pokazywały ten sam pusty pulpit)
 
+# Portal pracownika – wygląd liquid glass (grudzień 2026)
+
+Portal dostał szatę aplikacji ECP PIMARON („stal i granat”): żywe tło z plam światła i fal, karty z matowego szkła, granatowa karta główna, fonty Archivo i Figtree. Strona firmowa wygląda jak wcześniej. Działanie portalu bez zmian.
+
+## Nowe pliki
+- src/components/portal/portal.css – tokeny i komponenty szkła (wszystko w zakresie `.portal`)
+- src/components/portal/PortalBackdrop.tsx – tło: plamy światła i fale
+- src/hooks/usePointerLight.ts – światło pod kursorem na kafelkach
+- docs/portal-design/ – brief, DESIGN.md, weryfikacja
+
+## Zmienione pliki
+- src/components/portal/PortalLayout.tsx, LoginForm.tsx, SecurityNotice.tsx, SystemTile.tsx
+- src/pages/portal/PortalLoginPage.tsx, PortalDashboardPage.tsx, PortalRequestAccessPage.tsx
+- src/i18n/locales/{pl,en,de}/portal.ts – nowe: `login.headline`, `dashboard.hint`; usunięte: `login.trust*`
+- package.json – nowe: `@fontsource-variable/archivo`, `@fontsource-variable/figtree`
+

@@ -4,11 +4,9 @@ import { useTranslation } from 'react-i18next';
 export default function SecurityNotice() {
   const { t } = useTranslation('portal');
   return (
-    <div className="flex items-start gap-3 p-4 bg-sand-200/50 border border-sand-300 rounded-sm">
-      <ShieldCheck className="w-5 h-5 text-steel flex-shrink-0 mt-0.5" aria-hidden="true" />
-      <p className="text-caption text-ink-500 leading-relaxed">
-        {t('login.infoNote')}
-      </p>
+    <div className="pg-inset flex items-start gap-3 rounded-2xl p-4">
+      <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[hsl(var(--p-accent))]" aria-hidden="true" />
+      <p className="portal-muted text-[0.8125rem] leading-relaxed">{t('login.infoNote')}</p>
     </div>
   );
 }

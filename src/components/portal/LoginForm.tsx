@@ -16,7 +16,7 @@ interface LoginLocationState {
 
 function MicrosoftMark() {
   return (
-    <svg viewBox="0 0 21 21" className="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 21 21" className="h-4 w-4 flex-shrink-0" aria-hidden="true">
       <rect x="1" y="1" width="9" height="9" fill="#f25022" />
       <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
       <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
@@ -80,22 +80,13 @@ export default function LoginForm() {
 
   if (!portalAuthEnabled) {
     return (
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3 p-6 bg-sand-200/50 border border-sand-300 rounded-sm">
-          <h3 className="text-heading-sm font-display font-semibold text-ink">{t('login.authDisabledTitle')}</h3>
-          <p className="text-body-sm text-ink-500 leading-relaxed">{t('login.authDisabled')}</p>
+      <div className="flex flex-col gap-5">
+        <div className="pg-inset flex flex-col gap-2 rounded-2xl p-5">
+          <h3 className="text-[1.0625rem] font-bold">{t('login.authDisabledTitle')}</h3>
+          <p className="portal-muted text-[0.875rem] leading-relaxed">{t('login.authDisabled')}</p>
         </div>
-        <Link
-          to={getPathForPage('portalRequestAccess', lang)}
-          className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-carbon text-porcelain font-sans text-body-sm font-medium rounded-sm hover:bg-carbon-800 transition-colors"
-        >
+        <Link to={getPathForPage('portalRequestAccess', lang)} className="portal-btn w-full">
           {t('login.requestAccess')}
-        </Link>
-        <Link
-          to={getPathForPage('home', lang)}
-          className="text-center text-body-sm text-ink-500 hover:text-ink transition-colors link-underline"
-        >
-          {t('login.backToSite')}
         </Link>
       </div>
     );
@@ -104,7 +95,7 @@ export default function LoginForm() {
   return (
     <div className="flex flex-col gap-5">
       {notice !== null && (
-        <p role="alert" className="p-4 text-body-sm text-ink bg-sand-200/50 border border-sand-300 rounded-sm">
+        <p role="alert" className="portal-notice">
           {t(notice === 'cancelled' ? 'login.cancelled' : 'login.outsideCompany')}
         </p>
       )}
@@ -114,30 +105,15 @@ export default function LoginForm() {
         onClick={() => void handleSignIn()}
         disabled={busy}
         aria-busy={busy}
-        className="inline-flex items-center justify-center gap-3 min-h-[48px] px-6 py-3 bg-carbon text-porcelain font-sans text-body-sm font-medium rounded-sm hover:bg-carbon-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel transition-colors disabled:opacity-70 disabled:cursor-wait"
+        className="portal-btn w-full"
       >
-        <MicrosoftMark />
+        <span className="portal-ms-mark">
+          <MicrosoftMark />
+        </span>
         {busy ? t('login.signingIn') : t('login.microsoft')}
       </button>
 
       <SecurityNotice />
-
-      <p className="text-center text-body-sm text-ink-500">
-        {t('login.clientPrompt')}{' '}
-        <Link
-          to={getPathForPage('portalRequestAccess', lang)}
-          className="text-steel hover:text-steel-600 transition-colors link-underline"
-        >
-          {t('login.requestAccess')}
-        </Link>
-      </p>
-
-      <Link
-        to={getPathForPage('home', lang)}
-        className="lg:hidden text-center text-body-sm text-ink-500 hover:text-ink transition-colors link-underline"
-      >
-        {t('login.backToSite')}
-      </Link>
     </div>
   );
 }

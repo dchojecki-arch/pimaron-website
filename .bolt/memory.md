@@ -46,6 +46,8 @@
 
 - Portal (Dec 2026, stage 1): `/{lang}/portal` is the **employee** portal, not a client portal. Sign-in is Microsoft 365 only (MSAL redirect flow in `src/lib/portalAuth.ts`, loaded with dynamic import so public pages never download it; never read window/sessionStorage during render). No portal passwords: do not re-add password, reset or registration forms. Tiles on `/{lang}/portal/dashboard` come from the Supabase Edge Function `portal-systems`, which verifies the Microsoft ID token and maps Entra security groups to systems from its secrets (`ENTRA_*`, `PORTAL_GROUP_*`, `PORTAL_URL_*`); the browser must never decide which systems to show. Portal is off unless `VITE_ENTRA_TENANT_ID` and `VITE_ENTRA_CLIENT_ID` are set. Setup and acceptance list: `docs/portal-konfiguracja.md`. Tests: `npm test` (vitest). Stages 2–4 (Microsoft sign-in inside ECP PIMARON, ECP EXACT, PIMARON HR on Base44) are not started.
 
+- Portal look (Dec 2026): the employee portal deliberately does NOT use the site's porcelain/carbon system. It uses the ECP PIMARON liquid-glass system ("stal i granat"): tokens and classes live only in `src/components/portal/portal.css` under `.portal` (`.pg`, `.pg-strong`, `.pg-ink`, `.pg-inset`, `.portal-btn`, `.portal-system`), backdrop in `PortalBackdrop.tsx`, fonts Archivo + Figtree. Keep one `.pg-ink` card per screen, animate transform/opacity only, keep the reduced-motion and no-backdrop-filter fallbacks. Design notes: `docs/portal-design/DESIGN.md`. Do not apply this look to public pages unless asked.
+
 ## Open questions & assumptions
 
 - Client must confirm DE/EN hero translations and the 9-item Automotive capability list.

@@ -3,11 +3,14 @@
 Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejszy jest uszkodzony i trzeba go przywrócić 1:1 z GitHuba (gałąź main).
 
 - `.bolt/config.json` 39
-- `.bolt/memory.md` 6824
+- `.bolt/memory.md` 7443
 - `.bolt/prompt` 583
 - `.env.example` 359
 - `.gitignore` 220
-- `ZMIANY.md` 4682
+- `ZMIANY.md` 5715
+- `docs/portal-design/DESIGN.md` 3078
+- `docs/portal-design/brief.md` 2771
+- `docs/portal-design/verification.md` 3864
 - `docs/portal-konfiguracja.md` 4432
 - `docs/superpowers/plans/2026-12-23-portal-pracownika-etap-1.md` 22769
 - `embedded-assets/apple-touch-icon.png.b64` 11820
@@ -48,8 +51,8 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `embedded-assets/images/sorting.webp.b64` 191824
 - `eslint.config.js` 739
 - `index.html` 1669
-- `package-lock.json` 191714
-- `package.json` 1450
+- `package-lock.json` 192628
+- `package.json` 1542
 - `postcss.config.js` 81
 - `public/apple-touch-icon.png` 8863
 - `public/brand/LOGO_PIMARON-male.jpg` 6846
@@ -144,12 +147,14 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `src/components/layout/MobileStickyCta.tsx` 2620
 - `src/components/layout/ServicesMenu.tsx` 5718
 - `src/components/portal/AuthenticatedRoute.tsx` 1416
-- `src/components/portal/LoginForm.tsx` 5095
-- `src/components/portal/PortalLayout.tsx` 357
+- `src/components/portal/LoginForm.tsx` 3760
+- `src/components/portal/PortalBackdrop.tsx` 1297
+- `src/components/portal/PortalLayout.tsx` 544
 - `src/components/portal/PortalLogo.tsx` 282
 - `src/components/portal/RequestAccessForm.tsx` 8459
-- `src/components/portal/SecurityNotice.tsx` 503
-- `src/components/portal/SystemTile.tsx` 2357
+- `src/components/portal/SecurityNotice.tsx` 480
+- `src/components/portal/SystemTile.tsx` 1909
+- `src/components/portal/portal.css` 12295
 - `src/components/quality/ExperienceIntroduction.tsx` 3183
 - `src/components/quality/IsoCertification.tsx` 4207
 - `src/components/quality/LoveForDetail.tsx` 3015
@@ -186,6 +191,7 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `src/hooks/useCurrentLanguage.ts` 295
 - `src/hooks/useLanguageSwitch.ts` 1791
 - `src/hooks/useMagnetic.ts` 1161
+- `src/hooks/usePointerLight.ts` 805
 - `src/hooks/useReveal.ts` 1331
 - `src/hooks/useScrollProgress.ts` 1167
 - `src/hooks/useSpotlight.ts` 804
@@ -199,7 +205,7 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `src/i18n/locales/de/industries.ts` 10646
 - `src/i18n/locales/de/legal.ts` 6477
 - `src/i18n/locales/de/navigation.ts` 551
-- `src/i18n/locales/de/portal.ts` 2938
+- `src/i18n/locales/de/portal.ts` 2894
 - `src/i18n/locales/de/quality.ts` 17137
 - `src/i18n/locales/de/services.ts` 16080
 - `src/i18n/locales/en/about.ts` 5780
@@ -211,7 +217,7 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `src/i18n/locales/en/industries.ts` 9612
 - `src/i18n/locales/en/legal.ts` 5657
 - `src/i18n/locales/en/navigation.ts` 507
-- `src/i18n/locales/en/portal.ts` 2654
+- `src/i18n/locales/en/portal.ts` 2589
 - `src/i18n/locales/en/quality.ts` 15011
 - `src/i18n/locales/en/services.ts` 15728
 - `src/i18n/locales/pl/about.ts` 5981
@@ -223,7 +229,7 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `src/i18n/locales/pl/industries.ts` 9765
 - `src/i18n/locales/pl/legal.ts` 6309
 - `src/i18n/locales/pl/navigation.ts` 511
-- `src/i18n/locales/pl/portal.ts` 2817
+- `src/i18n/locales/pl/portal.ts` 2783
 - `src/i18n/locales/pl/quality.ts` 15962
 - `src/i18n/locales/pl/servicesPl.ts` 15653
 - `src/i18n/resources.ts` 428
@@ -262,9 +268,9 @@ Każdy plik w projekcie musi mieć dokładnie ten rozmiar. Plik pusty lub mniejs
 - `src/pages/ServicesPage.tsx` 4466
 - `src/pages/SortingInspectionPage.tsx` 2463
 - `src/pages/ThankYouPage.tsx` 1166
-- `src/pages/portal/PortalDashboardPage.tsx` 5693
-- `src/pages/portal/PortalLoginPage.tsx` 3667
-- `src/pages/portal/PortalRequestAccessPage.tsx` 1233
+- `src/pages/portal/PortalDashboardPage.tsx` 5488
+- `src/pages/portal/PortalLoginPage.tsx` 3080
+- `src/pages/portal/PortalRequestAccessPage.tsx` 1191
 - `src/types/i18n.d.ts` 1086
 - `src/types/routes.ts` 681
 - `src/vite-env.d.ts` 457

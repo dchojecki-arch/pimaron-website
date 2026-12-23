@@ -1,6 +1,7 @@
 export default {
   login: {
     title: 'Portal pracownika',
+    headline: 'Wszystkie systemy PIMARON w\u00a0jednym miejscu.',
     description: 'Zaloguj się firmowym kontem Microsoft 365, aby przejść do swoich systemów.',
     microsoft: 'Zaloguj kontem Microsoft',
     signingIn: 'Przekierowuję do Microsoft…',
@@ -11,9 +12,6 @@ export default {
     backToSite: 'Powrót do strony PIMARON',
     authDisabled: 'Dostęp do kont jest uruchamiany indywidualnie. Skontaktuj się z zespołem PIMARON, aby aktywować dostęp.',
     authDisabledTitle: 'Logowanie w przygotowaniu',
-    trustSecure: 'Logowanie kontem firmowym',
-    trustData: 'Wszystkie systemy w jednym miejscu',
-    trustReporting: 'Dostęp zgodny z uprawnieniami',
     infoNote: 'Dostęp do systemów nadaje administrator. Portal nie przechowuje haseł.',
   },
   requestAccess: {
@@ -45,6 +43,7 @@ export default {
     loading: 'Wczytuję Twoje systemy…',
     open: 'Otwórz',
     opensInNewTab: 'otwiera się w nowej karcie',
+    hint: 'Systemy otwierają się w nowej karcie.',
     systems: {
       ecpPimaron: { name: 'ECP PIMARON', description: 'Ewidencja czasu pracy PIMARON.' },
       ecpExact: { name: 'ECP EXACT', description: 'Ewidencja czasu pracy EXACT.' },
