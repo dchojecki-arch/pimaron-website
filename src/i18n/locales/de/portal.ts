@@ -1,6 +1,7 @@
 export default {
   login: {
     title: 'Mitarbeiterportal',
+    headline: 'Alle PIMARON-Systeme an einem Ort.',
     description: 'Melden Sie sich mit Ihrem Microsoft-365-Firmenkonto an, um zu Ihren Systemen zu gelangen.',
     microsoft: 'Mit Microsoft anmelden',
     signingIn: 'Weiterleitung zu Microsoft…',
@@ -11,9 +12,6 @@ export default {
     backToSite: 'Zurück zur PIMARON-Website',
     authDisabled: 'Der Kontozugang wird individuell aktiviert. Kontaktieren Sie das PIMARON-Team, um Ihren Zugang freizuschalten.',
     authDisabledTitle: 'Anmeldung in Vorbereitung',
-    trustSecure: 'Anmeldung mit dem Firmenkonto',
-    trustData: 'Alle Systeme an einem Ort',
-    trustReporting: 'Zugriff gemäß Ihren Berechtigungen',
     infoNote: 'Den Zugriff auf die Systeme vergibt der Administrator. Das Portal speichert keine Passwörter.',
   },
   requestAccess: {
@@ -45,6 +43,7 @@ export default {
     loading: 'Ihre Systeme werden geladen…',
     open: 'Öffnen',
     opensInNewTab: 'öffnet sich in einem neuen Tab',
+    hint: 'Die Systeme öffnen sich in einem neuen Tab.',
     systems: {
       ecpPimaron: { name: 'ECP PIMARON', description: 'Arbeitszeiterfassung PIMARON.' },
       ecpExact: { name: 'ECP EXACT', description: 'Arbeitszeiterfassung EXACT.' },

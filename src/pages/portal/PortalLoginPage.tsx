@@ -1,97 +1,73 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, FolderClosed, FileBarChart } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 import { useCurrentLanguage } from '@/hooks/useCurrentLanguage';
 import { getPathForPage } from '@/config/routes';
-import { images, srcSetFor } from '@/config/images';
+import { portalAuthEnabled } from '@/config/site';
 import PortalLogo from '@/components/portal/PortalLogo';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import LoginForm from '@/components/portal/LoginForm';
-
-const PORTAL_IMAGE = images.portalLogin;
 
 export default function PortalLoginPage() {
   const { t } = useTranslation('portal');
   const lang = useCurrentLanguage();
 
-  const trustItems = [
-    { icon: ShieldCheck, label: t('login.trustSecure') },
-    { icon: FolderClosed, label: t('login.trustData') },
-    { icon: FileBarChart, label: t('login.trustReporting') },
-  ];
-
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
-      {/* Left panel — image + brand (hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-[55%] xl:w-[58%] relative overflow-hidden bg-carbon">
-        <img
-          src={PORTAL_IMAGE}
-          srcSet={srcSetFor(PORTAL_IMAGE)}
-          sizes="50vw"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="eager"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/60 to-carbon/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-carbon/50 to-transparent" />
+    <div className="flex flex-1 flex-col">
+      <header className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12">
+        <PortalLogo variant="dark" />
+        <LanguageSwitcher compact />
+      </header>
 
-        <div className="relative flex flex-col justify-between p-12 xl:p-16 w-full">
-          <div className="flex items-center justify-between">
-            <PortalLogo variant="light" />
-            <LanguageSwitcher dark={false} />
-          </div>
-
-          <div className="max-w-md">
-            <h1 className="font-display text-porcelain font-bold text-display-sm leading-tight mb-4">
+      <div className="flex flex-1 items-center justify-center px-5 pb-10 pt-4 sm:px-8 lg:px-12">
+        <div className="flex w-full max-w-5xl flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+          <div className="portal-rise flex max-w-xl flex-col items-center text-center lg:items-start lg:text-left">
+            <p className="pg-inset rounded-full px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[hsl(var(--p-link))]">
               {t('login.title')}
-            </h1>
-            <p className="text-body-lg text-porcelain/70 leading-relaxed">
-              {t('login.description')}
             </p>
-
-            <ul className="mt-10 flex flex-col gap-4">
-              {trustItems.map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-body-sm text-porcelain/80">
-                  <item.icon className="w-5 h-5 text-ice flex-shrink-0" aria-hidden="true" />
-                  {item.label}
-                </li>
-              ))}
-            </ul>
+            <h1 className="mt-5 text-[length:var(--p-step-display)] font-extrabold leading-[1.04]">
+              {t('login.headline')}
+            </h1>
+            <p className="portal-muted mt-4 max-w-md text-[1.0625rem] leading-relaxed">{t('login.description')}</p>
           </div>
 
-          <Link
-            to={getPathForPage('home', lang)}
-            className="text-body-sm text-porcelain/70 hover:text-porcelain transition-colors link-underline self-start"
-          >
-            {t('login.backToSite')}
-          </Link>
-        </div>
-      </div>
+          <div className="flex w-full max-w-sm flex-col gap-5">
+            <section
+              className="pg-strong portal-card portal-rise relative overflow-hidden p-6 sm:p-7"
+              style={{ '--i': 1 } as React.CSSProperties}
+              aria-label={t('login.title')}
+            >
+              <div className="portal-sheen" aria-hidden="true" />
+              <div className="relative">
+                <LoginForm />
+              </div>
+            </section>
 
-      {/* Right panel — login form */}
-      <div className="flex-1 flex flex-col min-h-screen lg:min-h-0">
-        {/* Mobile header */}
-        <div className="lg:hidden flex items-center justify-between p-6 border-b border-sand-300">
-          <PortalLogo variant="dark" />
-          <LanguageSwitcher />
-        </div>
-
-        <div className="flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-12">
-          <div className="w-full max-w-md flex flex-col gap-6">
-            <div>
-              <h1 className="font-display font-bold text-heading text-ink leading-tight">
-                {t('login.title')}
-              </h1>
-              <p className="mt-2 text-body text-ink-500 leading-relaxed">
-                {t('login.description')}
+            {portalAuthEnabled && (
+              <p
+                className="pg portal-tile portal-rise px-5 py-1 text-center text-[0.875rem]"
+                style={{ '--i': 2 } as React.CSSProperties}
+              >
+                <span className="portal-muted">{t('login.clientPrompt')}</span>{' '}
+                <Link to={getPathForPage('portalRequestAccess', lang)} className="portal-link inline-block py-3">
+                  {t('login.requestAccess')}
+                </Link>
               </p>
-            </div>
-
-            <LoginForm />
+            )}
           </div>
         </div>
       </div>
+
+      <footer className="px-5 pb-6 sm:px-8 lg:px-12">
+        <Link
+          to={getPathForPage('home', lang)}
+          className="inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] font-semibold hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {t('login.backToSite')}
+        </Link>
+      </footer>
     </div>
   );
 }

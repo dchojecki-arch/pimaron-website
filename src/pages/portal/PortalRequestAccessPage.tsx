@@ -8,24 +8,24 @@ export default function PortalRequestAccessPage() {
   const { t } = useTranslation('portal');
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="flex items-center justify-between p-6 border-b border-sand-300">
+    <div className="flex flex-1 flex-col">
+      <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12">
         <PortalLogo variant="dark" />
-        <LanguageSwitcher />
+        <LanguageSwitcher compact />
       </div>
 
       <div className="flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-12">
         <div className="w-full max-w-lg flex flex-col gap-6">
           <div>
-            <h1 className="font-display font-bold text-heading text-ink leading-tight">
-              {t('portal:requestAccess.title')}
+            <h1 className="text-[length:var(--p-step-title)] font-extrabold leading-[1.08]">
+              {t('requestAccess.title')}
             </h1>
-            <p className="mt-2 text-body text-ink-500 leading-relaxed">
-              {t('portal:requestAccess.description')}
+            <p className="portal-muted mt-3 leading-relaxed">
+              {t('requestAccess.description')}
             </p>
           </div>
 
-          <div className="bg-porcelain-100 border border-sand-300 rounded-lg p-6 sm:p-8">
+          <div className="pg-strong portal-card p-6 sm:p-8">
             <RequestAccessForm />
           </div>
         </div>

@@ -1,6 +1,7 @@
 export default {
   login: {
     title: 'Employee portal',
+    headline: 'Every PIMARON system in one place.',
     description: 'Sign in with your company Microsoft 365 account to reach your systems.',
     microsoft: 'Sign in with Microsoft',
     signingIn: 'Redirecting to Microsoft…',
@@ -11,9 +12,6 @@ export default {
     backToSite: 'Back to PIMARON website',
     authDisabled: 'Account access is being activated individually. Contact the PIMARON team to enable your access.',
     authDisabledTitle: 'Sign-in in preparation',
-    trustSecure: 'Sign-in with your company account',
-    trustData: 'All systems in one place',
-    trustReporting: 'Access according to your permissions',
     infoNote: 'Access to systems is granted by the administrator. The portal stores no passwords.',
   },
   requestAccess: {
@@ -45,6 +43,7 @@ export default {
     loading: 'Loading your systems…',
     open: 'Open',
     opensInNewTab: 'opens in a new tab',
+    hint: 'Systems open in a new tab.',
     systems: {
       ecpPimaron: { name: 'ECP PIMARON', description: 'PIMARON working time records.' },
       ecpExact: { name: 'ECP EXACT', description: 'EXACT working time records.' },
