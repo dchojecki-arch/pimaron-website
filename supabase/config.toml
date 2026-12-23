@@ -1,2 +1,5 @@
 [functions.submit-notifications]
 verify_jwt = true
+
+[functions.portal-systems]
+verify_jwt = true

@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        // Edge Functions import jose the Deno way; tests resolve it to the npm package.
+        'npm:jose@5': 'jose',
       },
     },
     optimizeDeps: {
