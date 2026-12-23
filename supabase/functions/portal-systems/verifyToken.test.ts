@@ -90,6 +90,13 @@ describe('verifyIdToken', () => {
     expect(await verifyIdToken(token, { ...base, getKey })).toMatchObject({ groups: [], overage: true });
   });
 
+  it('reports overage when the token carries hasgroups instead of groups', async () => {
+    const { groups: _groups, ...rest } = claims;
+    void _groups;
+    const token = await sign({ ...rest, hasgroups: true });
+    expect(await verifyIdToken(token, { ...base, getKey })).toMatchObject({ groups: [], overage: true });
+  });
+
   it('treats a missing groups claim without overage as no groups', async () => {
     const { groups: _groups, ...rest } = claims;
     void _groups;

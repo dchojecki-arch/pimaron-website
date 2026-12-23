@@ -44,8 +44,10 @@ export async function verifyIdToken(
     : [];
 
   const claimNames = payload._claim_names;
-  const overage = !Array.isArray(rawGroups) &&
-    typeof claimNames === "object" && claimNames !== null && "groups" in claimNames;
+  // Too many groups to fit in the token: Entra leaves `groups` out and flags it instead.
+  const flagged = payload.hasgroups === true ||
+    (typeof claimNames === "object" && claimNames !== null && "groups" in claimNames);
+  const overage = !Array.isArray(rawGroups) && flagged;
 
   return {
     name: text(payload.name),
