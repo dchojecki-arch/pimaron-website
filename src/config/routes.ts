@@ -194,51 +194,11 @@ export const routes: RouteDefinition[] = [
     },
   },
   {
-    id: 'portalForgotPassword',
-    paths: {
-      en: '/en/portal/forgot-password',
-      de: '/de/portal/passwort-vergessen',
-      pl: '/pl/portal/przypomnienie-hasla',
-    },
-  },
-  {
     id: 'portalDashboard',
     paths: {
       en: '/en/portal/dashboard',
       de: '/de/portal/dashboard',
       pl: '/pl/portal/dashboard',
-    },
-  },
-  {
-    id: 'portalProjects',
-    paths: {
-      en: '/en/portal/projects',
-      de: '/de/portal/projekte',
-      pl: '/pl/portal/projekty',
-    },
-  },
-  {
-    id: 'portalReports',
-    paths: {
-      en: '/en/portal/reports',
-      de: '/de/portal/berichte',
-      pl: '/pl/portal/raporty',
-    },
-  },
-  {
-    id: 'portalDocuments',
-    paths: {
-      en: '/en/portal/documents',
-      de: '/de/portal/dokumente',
-      pl: '/pl/portal/dokumenty',
-    },
-  },
-  {
-    id: 'portalProfile',
-    paths: {
-      en: '/en/portal/profile',
-      de: '/de/portal/profil',
-      pl: '/pl/portal/profil',
     },
   },
 ];

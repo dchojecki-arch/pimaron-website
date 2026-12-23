@@ -30,7 +30,6 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const PortalLoginPage = lazy(() => import('@/pages/portal/PortalLoginPage'));
 const PortalRequestAccessPage = lazy(() => import('@/pages/portal/PortalRequestAccessPage'));
-const PortalForgotPasswordPage = lazy(() => import('@/pages/portal/PortalForgotPasswordPage'));
 const PortalDashboardPage = lazy(() => import('@/pages/portal/PortalDashboardPage'));
 
 const pageComponents: Record<string, ComponentType> = {
@@ -55,8 +54,8 @@ const pageComponents: Record<string, ComponentType> = {
   notFound: NotFoundPage,
 };
 
-const publicPortalRoutes: PageId[] = ['portalLogin', 'portalRequestAccess', 'portalForgotPassword'];
-const protectedPortalRoutes: PageId[] = ['portalDashboard', 'portalProjects', 'portalReports', 'portalDocuments', 'portalProfile'];
+const publicPortalRoutes: PageId[] = ['portalLogin', 'portalRequestAccess'];
+const protectedPortalRoutes: PageId[] = ['portalDashboard'];
 
 function PageFallback() {
   return (
@@ -100,11 +99,7 @@ export default function LangRoutes({ lang }: LangRoutesProps) {
       {publicPortalRoutes.map((routeId) => {
         const route = routes.find((r) => r.id === routeId)!;
         const path = route.paths[lang].replace(`/${lang}`, '');
-        const Component = routeId === 'portalLogin'
-          ? PortalLoginPage
-          : routeId === 'portalRequestAccess'
-            ? PortalRequestAccessPage
-            : PortalForgotPasswordPage;
+        const Component = routeId === 'portalLogin' ? PortalLoginPage : PortalRequestAccessPage;
         return (
           <Route
             key={`${lang}-${routeId}`}
@@ -121,7 +116,7 @@ export default function LangRoutes({ lang }: LangRoutesProps) {
         );
       })}
 
-      {/* Protected portal routes — redirect to login until auth is enabled */}
+      {/* Protected portal routes — signed-in employees only */}
       {protectedPortalRoutes.map((routeId) => {
         const route = routes.find((r) => r.id === routeId)!;
         const path = route.paths[lang].replace(`/${lang}`, '');

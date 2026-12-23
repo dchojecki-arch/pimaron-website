@@ -12,7 +12,7 @@ export default {
   contactUs: 'Kontakt aufnehmen',
   startProject: 'Projekt starten',
   careers: 'Karriere',
-  clientPortal: 'Kundenportal',
+  clientPortal: 'Mitarbeiterportal',
   allRightsReserved: 'Alle Rechte vorbehalten',
   selectLanguage: 'Sprache auswählen',
   pageShell: 'Seitenrumpf',

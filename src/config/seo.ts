@@ -265,12 +265,12 @@ const seoPages: Record<string, SeoPageMeta> = {
   },
   portalLogin: {
     noindex: true,
-    name: { pl: 'Portal Klienta', de: 'Kundenportal', en: 'Client portal' },
-    title: { pl: 'Portal Klienta | PIMARON', de: 'Kundenportal | PIMARON', en: 'Client Portal | PIMARON' },
+    name: { pl: 'Portal pracownika', de: 'Mitarbeiterportal', en: 'Employee portal' },
+    title: { pl: 'Portal pracownika | PIMARON', de: 'Mitarbeiterportal | PIMARON', en: 'Employee Portal | PIMARON' },
     description: {
-      pl: 'Bezpieczny dostęp do informacji projektowych, raportów jakościowych i dokumentacji współpracy.',
-      de: 'Sicherer Zugang zu Projektinformationen, Qualitätsberichten und Dokumenten der Zusammenarbeit.',
-      en: 'Secure access to project information, quality reports and collaboration documents.',
+      pl: 'Logowanie pracowników PIMARON kontem Microsoft 365.',
+      de: 'Anmeldung für PIMARON-Mitarbeitende mit dem Microsoft-365-Konto.',
+      en: 'Sign-in for PIMARON employees with a Microsoft 365 account.',
     },
   },
   portalRequestAccess: {
@@ -283,24 +283,14 @@ const seoPages: Record<string, SeoPageMeta> = {
       en: 'Request access to the PIMARON client portal.',
     },
   },
-  portalForgotPassword: {
-    noindex: true,
-    name: { pl: 'Resetowanie hasła', de: 'Passwort zurücksetzen', en: 'Reset password' },
-    title: { pl: 'Resetowanie hasła | PIMARON', de: 'Passwort zurücksetzen | PIMARON', en: 'Reset Password | PIMARON' },
-    description: {
-      pl: 'Zresetuj hasło do Portalu PIMARON.',
-      de: 'Setzen Sie Ihr PIMARON-Portalpasswort zurück.',
-      en: 'Reset your PIMARON portal password.',
-    },
-  },
   portalDashboard: {
     noindex: true,
-    name: { pl: 'Pulpit', de: 'Dashboard', en: 'Dashboard' },
-    title: { pl: 'Pulpit | PIMARON', de: 'Dashboard | PIMARON', en: 'Dashboard | PIMARON' },
+    name: { pl: 'Twoje systemy', de: 'Ihre Systeme', en: 'Your systems' },
+    title: { pl: 'Twoje systemy | PIMARON', de: 'Ihre Systeme | PIMARON', en: 'Your Systems | PIMARON' },
     description: {
-      pl: 'Pulpit Portalu Klienta PIMARON.',
-      de: 'PIMARON Kundenportal Dashboard.',
-      en: 'PIMARON client portal dashboard.',
+      pl: 'Systemy dostępne dla zalogowanego pracownika PIMARON.',
+      de: 'Systeme für angemeldete PIMARON-Mitarbeitende.',
+      en: 'Systems available to the signed-in PIMARON employee.',
     },
   },
 };
